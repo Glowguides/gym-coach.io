@@ -125,17 +125,17 @@
 
 /* the woman of light: every pose shares one frame, so one turns into the next */
 #s1,#s2,#s3,#sn,#s4{justify-content:flex-start;padding-top:12svh}
-.hero{position:absolute;inset:0;z-index:1;transform-origin:50% 80%;--c:min(59svh,122vw);pointer-events:none}
+.lady{position:absolute;inset:0;z-index:1;transform-origin:50% 80%;--c:min(59svh,122vw);pointer-events:none}
 .pose{bottom:0;height:100%;width:calc(var(--c)*.7776);margin-left:calc(var(--c)*-.3888);z-index:1;--k:-16%;--h:-16%;
   -webkit-mask:linear-gradient(#000 var(--k),transparent calc(var(--k) + 14%)),linear-gradient(transparent var(--h),#000 calc(var(--h) + 14%));-webkit-mask-composite:source-in;
   mask:linear-gradient(#000 var(--k),transparent calc(var(--k) + 14%)),linear-gradient(transparent var(--h),#000 calc(var(--h) + 14%));mask-composite:intersect}
 .scan{bottom:0;width:calc(var(--c)*.9);height:3px;margin-left:calc(var(--c)*-.45);opacity:0;z-index:2;border-radius:50%;background:#fff;box-shadow:0 0 14px 4px #ff8dc3,0 0 50px 14px #ff4b9e}
 .pen{bottom:0;width:14px;height:14px;margin:0 0 -7px -7px;border-radius:50%;background:#fff;box-shadow:0 0 14px 6px #ff8dc3,0 0 46px 16px #ff4b9e;z-index:2}
 .aura{width:calc(var(--c)*1.15);aspect-ratio:1;margin-left:calc(var(--c)*-.575);bottom:0;border-radius:50%;background:radial-gradient(closest-side,#ff5fa8,#f0247f88 45%,transparent)}
-.hero .pin{width:calc(var(--c)*.98);margin-left:calc(var(--c)*-.49);bottom:12%;z-index:0}
-.hero .prop{width:calc(var(--c)*.36);margin-left:calc(var(--c)*-.4);bottom:calc(var(--c)*.12);z-index:3}
-.hero .p-clock{margin-left:calc(var(--c)*.04);bottom:calc(var(--c)*.08)}
-.hero .held{width:calc(var(--c)*.23);bottom:calc(var(--c)*.645)}
+.lady .pin{width:calc(var(--c)*.98);margin-left:calc(var(--c)*-.49);bottom:12%;z-index:0}
+.lady .prop{width:calc(var(--c)*.36);margin-left:calc(var(--c)*-.4);bottom:calc(var(--c)*.12);z-index:3}
+.lady .p-clock{margin-left:calc(var(--c)*.04);bottom:calc(var(--c)*.08)}
+.lady .held{width:calc(var(--c)*.23);bottom:calc(var(--c)*.645)}
 .held.a{margin-left:calc(var(--c)*.172)}.held.b{margin-left:calc(var(--c)*-.405)}
 .flood{position:absolute;z-index:4;left:50%;bottom:20svh;width:260vmax;height:260vmax;margin:0 0 -130vmax -130vmax;border-radius:50%;background:radial-gradient(closest-side,#ff5aa6,#ee2a83 45%)}
 #s9 .shade{inset:52% 0 0}
@@ -145,11 +145,11 @@
 #s9 .shade{background:linear-gradient(transparent,#3d0622e0 55%)}
 .ring{z-index:0}
 @media (min-aspect-ratio:1/1){
-  .hero{--c:min(88svh,56vw);transform-origin:27vw 80%}
-  .hero .cast,#s1 .beam,#s2 .beam{left:27vw}
+  .lady{--c:min(88svh,56vw);transform-origin:27vw 80%}
+  .lady .cast,#s1 .beam,#s2 .beam{left:27vw}
   #s1,#s2,#s3,#sn,#s4{justify-content:center;padding:0 0 0 46vw}
   .flood{left:27vw}
 }
 .p-open{filter:brightness(1.5)}
-.hero .pin{aspect-ratio:1;background:linear-gradient(160deg,#d81873,#8c0a43 80%);-webkit-mask:url(heart.webp) center/contain no-repeat;mask:url(heart.webp) center/contain no-repeat}
-@media (min-aspect-ratio:1/1){.hero .pin{width:calc(var(--c)*.8);margin-left:calc(var(--c)*-.4);bottom:16%}}
+.lady .pin{aspect-ratio:1;background:linear-gradient(160deg,#d81873,#8c0a43 80%);-webkit-mask:url(heart.webp) center/contain no-repeat;mask:url(heart.webp) center/contain no-repeat}
+@media (min-aspect-ratio:1/1){.lady .pin{width:calc(var(--c)*.8);margin-left:calc(var(--c)*-.4);bottom:16%}}

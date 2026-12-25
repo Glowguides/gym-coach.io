@@ -86,7 +86,7 @@
       <div class="gg">${[...'Glow'].map(c => `<span>${c}</span>`).join('')} <em>${[...'Guide'].map(c => `<span>${c}</span>`).join('')}</em></div>
       <div class="tx"><div class="big">${w(38.78, 'دابا')}${w(39.5, 'نوبتك!')}</div></div></section>
 
-    <div class="hero"><div class="cast"><div class="aura"></div><div class="pin"></div><div class="ring"></div><div class="ring"></div><div class="ring"></div>
+    <div class="lady"><div class="cast"><div class="aura"></div><div class="pin"></div><div class="ring"></div><div class="ring"></div><div class="ring"></div>
       ${'<img class="mini" src="./assets/film-clock.webp" alt="">'.repeat(6)}${['tired', 'hug', 'late', 'lost', 'open'].map(n => pose(n, 'p-' + n)).join('')}<div class="scan"></div><div class="pen"></div>
       ${prop('scale', '<path class="needle" d="M97 86 100 48l3 38z" fill="#f0247f"/><circle cx="100" cy="84" r="6" fill="#f0247f"/>')}${prop('clock', '<path class="hh" d="M100 110V70" stroke="#3a1026" stroke-width="6" stroke-linecap="round"/><path class="mh" d="M100 114V57" stroke="#3a1026" stroke-width="4" stroke-linecap="round"/><path class="ss" d="M100 120V52" stroke="#f0247f" stroke-width="2.200" stroke-linecap="round"/><circle cx="100" cy="104" r="5" fill="#f0247f"/>')}
       <div class="held a"><img src="./assets/film-list.webp" alt="">${no}</div><div class="held b"><img src="./assets/film-plate.webp" alt="">${no}</div></div></div>
@@ -140,15 +140,15 @@
     cut('#s7', '#s8', 35.86, 'x', 1);
 
     /* one woman of light stays on screen while the words fly past; a sweep of light changes her pose */
-    const C = () => q('.hero .cast').offsetHeight;
+    const C = () => q('.lady .cast').offsetHeight;
     const morph = (a, b, at, d = .5) => tl
       .fromTo(b, { '--k': '-16%' }, { '--k': '100%', duration: d, ease: 'sine.inOut' }, at)
       .fromTo(a, { '--h': '-16%' }, { '--h': '100%', duration: d, ease: 'sine.inOut' }, at)
       .fromTo('.scan', { y: () => -C(), opacity: 1 }, { y: 0, duration: d, ease: 'sine.inOut', immediateRender: false }, at)
       .to('.scan', { opacity: 0, duration: .12 }, at + d - .06);
-    const beat = (at, k = 1.05) => tl.to('.hero .cast', { keyframes: [{ scale: k, duration: .12, ease: 'power2.out' }, { scale: 1, duration: .5, ease: 'power2.out' }] }, at);
-    tl.fromTo('.hero', { scale: 1 }, { scale: 1.07, duration: 14, ease: 'none' }, 0)
-      .fromTo('.hero .aura', { scale: .3, opacity: 0 }, { scale: 1, opacity: .4, duration: 1.2, ease: 'power2.out' }, .2);
+    const beat = (at, k = 1.05) => tl.to('.lady .cast', { keyframes: [{ scale: k, duration: .12, ease: 'power2.out' }, { scale: 1, duration: .5, ease: 'power2.out' }] }, at);
+    tl.fromTo('.lady', { scale: 1 }, { scale: 1.07, duration: 14, ease: 'none' }, 0)
+      .fromTo('.lady .aura', { scale: .3, opacity: 0 }, { scale: 1, opacity: .4, duration: 1.2, ease: 'power2.out' }, .2);
     /* 1: a pen of light draws her, the needle climbs */
     tl.fromTo('.p-tired', { '--k': '-16%' }, { '--k': '100%', duration: 1.15, ease: 'sine.inOut' }, 0)
       .fromTo('.pen', { y: () => -C(), opacity: 1 }, { y: 0, duration: 1.15, ease: 'sine.inOut' }, 0)
@@ -162,9 +162,9 @@
     push('#s1', 0, 2.8);
     /* 2: she holds herself, and lights up on "feel good" */
     morph('.p-tired', '.p-hug', 2.75, .8);
-    tl.to('.hero .aura', { scale: 1.3, opacity: 1, duration: .55, ease: 'power3.out' }, 4.72)
+    tl.to('.lady .aura', { scale: 1.3, opacity: 1, duration: .55, ease: 'power3.out' }, 4.72)
       .fromTo('.p-hug', { filter: 'brightness(1)' }, { keyframes: [{ filter: 'brightness(1.7)', duration: .15 }, { filter: 'brightness(1.15)', duration: .7 }], immediateRender: false }, 4.74)
-      .to('.hero .aura', { scale: 1, opacity: .4, duration: .5 }, 5.6);
+      .to('.lady .aura', { scale: 1, opacity: .4, duration: .5 }, 5.6);
     beat(4.74, 1.07); push('#s2', 2.4, 3.6);
     /* 3: time running away */
     morph('.p-hug', '.p-late', 5.72, .5);
@@ -193,16 +193,16 @@
       .to(e, { scale: 0, rotation: 180, duration: .28, ease: 'power3.in' }, 11.72); });
     push('#sn', 7.9, 4);
     /* pink light bursts out from behind her and the dark is gone */
-    tl.to('.hero .aura', { opacity: .1, duration: 1 }, 10.4).to('.hero .aura', { scale: 1.6, opacity: 1, duration: .3, ease: 'power3.in' }, 11.72)
+    tl.to('.lady .aura', { opacity: .1, duration: 1 }, 10.4).to('.lady .aura', { scale: 1.6, opacity: 1, duration: .3, ease: 'power3.in' }, 11.72)
       .fromTo('.flood', { scale: 0 }, { scale: 1, duration: .42, ease: 'power3.in' }, 11.82)
       .set('#s4', { visibility: 'visible' }, 12.24).set('#sn', { visibility: 'hidden' }, 12.28)
-      .to('.hero .aura', { opacity: 0, duration: .3 }, 12.24);
+      .to('.lady .aura', { opacity: 0, duration: .3 }, 12.24);
     /* 4: her worry turns into a smile, the heart lands, rings go out */
     morph('.p-lost', '.p-open', 12.02, .4); beat(12.24, 1.08);
     tl.fromTo('.pin', { scale: 0, rotation: -50 }, { scale: 1, rotation: -4, duration: .8, ease: 'back.out(1.800)' }, 12.3)
       .fromTo('.ring', { scale: .3, opacity: .9 }, { scale: 3.2, opacity: 0, duration: 1.5, stagger: .22, ease: 'power2.out', immediateRender: false }, 12.4)
       .to('.pin', { keyframes: [{ scale: 1.12, duration: .18 }, { scale: 1, duration: .22 }], repeat: 1 }, 13.2)
-      .to('.hero', { xPercent: -100, duration: .52, ease: 'power4.inOut' }, 14.08).set('.hero', { visibility: 'hidden' }, 14.64);
+      .to('.lady', { xPercent: -100, duration: .52, ease: 'power4.inOut' }, 14.08).set('.lady', { visibility: 'hidden' }, 14.64);
     push('#s4', 12.2, 2.4);
     /* the answer to each need: training, food, a coach */
     const mark = (id, at) => tl.fromTo(id + ' .mk', { scale: 0, rotation: -120 }, { scale: 1, rotation: 0, duration: .5, ease: 'back.out(2.600)' }, at);
