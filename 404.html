@@ -1,0 +1,33 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Page not found – GLOW GUIDE</title>
+  <meta name="robots" content="noindex" />
+  <meta name="theme-color" content="#FF4B9E" />
+  <script>
+    // A 404 can appear at any depth, so point relative paths at the site root
+    document.write('<base href="' + (location.hostname.endsWith('.github.io') ? '/' + location.pathname.split('/')[1] + '/' : '/') + '">');
+  </script>
+  <link rel="icon" type="image/svg+xml" href="favicon.svg" />
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400..700;1,400..700&family=Inter:wght@400;500;600&display=swap" />
+  <link rel="stylesheet" href="assets/style.css" />
+  <script src="assets/background.js" defer></script>
+  <style>
+    body{min-height:100svh;display:grid;place-items:center;text-align:center;color:#fff}
+    main{padding:2rem 1.25rem}
+    img{width:min(420px,80vw);margin:0 auto 1.5rem;animation:float 6s ease-in-out infinite alternate}
+    p{margin:1rem auto 2rem;max-width:26rem}
+  </style>
+</head>
+<body class="lost">
+<canvas class="silk" data-silk="magenta" aria-hidden="true"></canvas>
+<main>
+  <img src="assets/dumbbell.webp" alt="" width="1100" height="760" />
+  <h1>Page not found</h1>
+  <p>This link doesn't lead anywhere, but your glow journey still does.</p>
+  <a class="btn white" href="./">Back to Glow Guide</a>
+</main>
+</body>
+</html>
