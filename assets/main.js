@@ -13,23 +13,24 @@ $$('svg.ic').forEach(s => s.setAttribute('viewBox', '0 0 24 24'));
 /* Before / after sliders */
 const slider = (name, n) => `
   <div class="ba">
-    <img src="./images/after-${n}.webp" alt="${name} after" loading="lazy">
-    <img class="b" src="./images/before-${n}.webp" alt="${name} before" loading="lazy">
+    <img src="./images/after-${n}.webp" alt="${name || 'Client'} after" loading="lazy">
+    <img class="b" src="./images/before-${n}.webp" alt="${name || 'Client'} before" loading="lazy">
     <span class="l1">Before</span><span class="l2">After</span><div class="bar"></div>
-    <input type="range" min="0" max="100" value="50" aria-label="Before and after slider for ${name}">
+    <input type="range" min="0" max="100" value="50" aria-label="Before and after slider${name ? ` for ${name}` : ''}">
   </div>`;
 $$('.arches article').forEach(a => {
-  const { name, n } = a.dataset;
+  const { name = '', n } = a.dataset;
   a.insertAdjacentHTML('afterbegin', `<div class="frame">${slider(name, n)}
-    <button class="open" aria-label="Expand ${name}'s transformation"><svg class="ic" viewBox="0 0 24 24"><use href="#i-expand"/></svg></button></div>`);
+    <button class="open" aria-label="Expand ${name ? `${name}'s ` : ''}transformation"><svg class="ic" viewBox="0 0 24 24"><use href="#i-expand"/></svg></button></div>`);
   $('.open', a).onclick = () => {
-    const info = $('.info', a).cloneNode(true);
-    const h = $('h3', info);
-    h.textContent = `${name}'s Transformation`;
-    h.id = 'zoom-title';
+    const info = $('.info', a)?.cloneNode(true);
+    if (info) {
+      $('h3', info).textContent = `${name}'s Transformation`;
+      $('h3', info).id = 'zoom-title';
+    }
     const body = $('.zoom-body');
     body.innerHTML = slider(name, n);
-    body.append(info);
+    if (info) body.append(info);
     $('#zoom').showModal();
     window.lenis?.stop();
   };
