@@ -25,7 +25,7 @@ $$('.arches article').forEach(a => {
   $('.open', a).onclick = () => {
     const info = $('.info', a)?.cloneNode(true);
     if (info) {
-      $('h3', info).textContent = `${name}'s Transformation`;
+      if (name) $('h3', info).textContent = `${name}'s Transformation`;
       $('h3', info).id = 'zoom-title';
     }
     const body = $('.zoom-body');
