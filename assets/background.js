@@ -123,7 +123,7 @@
       raf = 0;
       if (!layers.some(l => l.on)) return;
       raf = requestAnimationFrame(frame);
-      if (ms - last < 30) return;
+      if (ms - last < 30 || window.introOpen === false) return;
       const step = Math.min(3, (ms - last) / 16.7);
       last = ms;
       gust += (Math.max(-40, Math.min(40, scrollY - oldY)) - gust) * .15; oldY = scrollY;

@@ -27,18 +27,32 @@
 
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400..700;1,400..700&family=Inter:wght@400;500;600&display=swap" />
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400..700;1,400..700&family=Inter:wght@400;500;600&family=Alexandria:wght@300;700;800&display=swap" />
   <link rel="preload" as="image" href="./assets/dumbbell.webp" />
   <link rel="stylesheet" href="./assets/style.css" />
+  <link rel="stylesheet" href="./assets/intro.css" />
+  <script>
+    /* Opening film: once per visit, never for reduced motion or links to a section. The guard shows the site if the film cannot load. */
+    (function (d, seen) {
+      try { seen = sessionStorage.getItem('introSeen'); } catch (e) {}
+      if (seen || location.hash || matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+      d.classList.add('intro-on');
+      window.introGuard = setTimeout(function () { d.classList.remove('intro-on'); }, 8000);
+    })(document.documentElement);
+  </script>
   <script src="./assets/vendor/gsap.min.js" defer></script>
   <script src="./assets/vendor/ScrollTrigger.min.js" defer></script>
   <script src="./assets/vendor/SplitText.min.js" defer></script>
   <script src="./assets/vendor/lenis.min.js" defer></script>
   <script src="./assets/background.js" defer></script>
   <script src="./assets/main.js" defer></script>
+  <script src="./assets/intro.js" defer></script>
   <script src="./assets/motion.js" defer></script>
 </head>
 <body>
+
+<!-- Opening film, filled in by assets/intro.js -->
+<div class="intro" id="intro" lang="ar-MA" role="region" aria-label="Opening film"></div>
 
 <!-- Shared icons -->
 <svg width="0" height="0" style="position:absolute" aria-hidden="true">
@@ -278,7 +292,7 @@
     </div>
     <div class="legal">
       <p>© <span id="year">2026</span> GLOW GUIDE. All rights reserved. Made with <svg class="ic solid" role="img" aria-label="love"><use href="#i-heart"/></svg></p>
-      <p><a href="./privacy.html">Privacy Policy</a><a href="./terms.html">Terms of Service</a></p>
+      <p><button type="button" id="replay">Watch the intro</button><a href="./privacy.html">Privacy Policy</a><a href="./terms.html">Terms of Service</a></p>
     </div>
   </div>
 </footer>

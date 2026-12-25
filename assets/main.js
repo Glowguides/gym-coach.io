@@ -98,3 +98,7 @@ document.addEventListener('click', e => {
   e.preventDefault();
   toast("You're offline. Reconnect and try again, or call +212 620 612 370.", true);
 });
+
+/* Watch the intro again */
+if (calm || !window.gsap) $('#replay')?.remove();
+else if ($('#replay')) $('#replay').onclick = () => { scrollTo({ top: 0, behavior: 'instant' }); window.lenis?.scrollTo(0, { immediate: true, force: true }); playIntro(); };

@@ -232,7 +232,8 @@ footer a:hover{color:#fff}
 .social a:hover{background:var(--p600);translate:0 -3px}
 .legal{border-top:1px solid #521535;padding-top:1.5rem;display:flex;flex-wrap:wrap;justify-content:space-between;gap:.6rem 2rem;font-size:.92rem}
 @media(min-width:801px){.legal{padding-right:84px}}
-.legal .ic{color:var(--p500);vertical-align:-.25em}.legal a+a{margin-left:1.5rem}
+.legal .ic{color:var(--p500);vertical-align:-.25em}.legal a{margin-left:1.5rem;white-space:nowrap}@media(max-width:800px){.legal p:last-child{display:flex;flex-wrap:wrap;gap:.6rem 1.5rem}.legal a{margin-left:0}}
+#replay:hover{color:#fff}
 
 /* Floating actions */
 .wa{position:fixed;right:22px;bottom:22px;z-index:40;display:flex;align-items:center;gap:.8rem;opacity:0;visibility:hidden;translate:0 20px;transition:.45s var(--ease)}

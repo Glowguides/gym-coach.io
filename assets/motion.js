@@ -10,6 +10,7 @@ if (!calm && window.gsap && window.ScrollTrigger) document.fonts.ready.then(() =
   /* Lenis smooth scrolling */
   if (window.Lenis) {
     const lenis = window.lenis = new Lenis({ lerp: .11, anchors: { offset: -80 } });
+    if (window.introOpen === false) lenis.stop();
     lenis.on('scroll', ScrollTrigger.update);
     gsap.ticker.add(t => lenis.raf(t * 1000));
     gsap.ticker.lagSmoothing(0);
@@ -26,7 +27,7 @@ if (!calm && window.gsap && window.ScrollTrigger) document.fonts.ready.then(() =
 
   /* Hero entrance, only when the page opens at the top */
   if (scrollY < 200) {
-    gsap.timeline({ defaults: { ease: 'power3.out' } })
+    window.heroIn = gsap.timeline({ paused: window.introOpen === false, defaults: { ease: 'power3.out' } })
       .fromTo(words('h1'), textFrom, textTo, .1)
       .from('.pill, .lead, .hero .actions, .proof', { y: 26, opacity: 0, duration: .9, stagger: .1 }, .35)
       .from('.bell', { scale: .55, rotation: -28, opacity: 0, duration: 1.7, ease: 'elastic.out(1,.65)' }, .2)
